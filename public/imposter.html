@@ -53,7 +53,11 @@ legend{margin-bottom:8px;padding:0}
 .chip small{color:var(--cmuted)}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.row .seg{flex:0 1 200px}
+.row .seg{flex:0 0 auto;flex-wrap:nowrap}
+.row .seg button{min-width:44px}
+.hostjoin{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+.hostjoin img{width:clamp(150px,22vw,210px);aspect-ratio:1;border-radius:14px;background:#fff;padding:6px;box-shadow:0 0 0 2px #f6ebef}
+.hostjoin>div{flex:1 1 220px;display:flex;flex-direction:column;gap:10px}
 .note{color:var(--cmuted);font-size:14px;margin-top:-8px!important}
 .err{color:var(--ruby);font-weight:800}
 .err:empty{display:none}
@@ -227,9 +231,14 @@ function vPass(){
 function vTable(host){
   const {g,r,armed,revealed}=S,d=deal(g,r),last=r>=g.rounds-1;
   return `${host?`<section class="card">
-    <p class="lbl">Game code</p>
-    <p class="code">${encode(g)}</p>
-    <p class="help">Player from each group: open this page on your phone, tap <b>Enter a code</b>, type this code and pick your group number. Keep the same code all game.</p>
+    <div class="hostjoin">
+      <img src="/api/imposter-qr?code=${encode(g).replace('-','')}" alt="QR code to join this game">
+      <div>
+        <p class="lbl">Game code</p>
+        <p class="code">${encode(g)}</p>
+        <p class="help">Player from each group: <b>scan the QR</b> and pick your group number. Or open this page, tap <b>Enter a code</b> and type the code. Keep the same code all game.</p>
+      </div>
+    </div>
     <ul class="nums">${Array.from({length:g.n},(_,i)=>`<li>${grp(i)}</li>`).join('')}</ul>
   </section>`:''}
   <section class="card">
@@ -320,7 +329,7 @@ $('#app').addEventListener('click',e=>{
   else if(a==='pback')go({...S,r:S.r-1,hidden:false});
 });
 
-if(location.hash==='#join')S={screen:'join',num:1};
+{const m=location.hash.match(/^#join(?:-(.+))?$/);if(m)S={screen:'join',num:1,code:m[1]?decodeURIComponent(m[1]):''}}
 render();
 }
 </script>
