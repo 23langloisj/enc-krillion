@@ -26,6 +26,13 @@ const GAMES = [
     blurb: "Everyone shares one surprising fact, then the whole room guesses whose it is.",
     preview: <WhoPreview />,
   },
+  {
+    href: "/imposter",
+    accent: "var(--color-lure)",
+    title: <span className="font-display text-3xl font-bold text-foam sm:text-4xl">Imposter</span>,
+    blurb: "Everyone gets the same Bible word except one player with only a hint. Say a word out loud and sniff out the wolf.",
+    preview: <ImposterPreview />,
+  },
 ];
 
 export default function Hub() {
@@ -106,6 +113,37 @@ function LeviathanPreview() {
         +{TIERS.krillion.points}
       </span>
       <div className="absolute top-[11%] left-[6%] w-[34%]">{festive ? <TurkeyBoat /> : <Boat />}</div>
+    </div>
+  );
+}
+
+/** Five groups' role cards; on hover the hidden one turns out to be the imposter. */
+function ImposterPreview() {
+  return (
+    <div className="hub-imp absolute inset-0 flex flex-col items-center justify-center gap-[8%] p-[6%]">
+      <div className="grid w-full grid-cols-5 gap-[3%]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className={`relative flex aspect-3/4 flex-col items-center justify-center gap-1 overflow-hidden rounded-lg text-center text-white ${i === 2 ? "bg-[#4a1630]" : "bg-[#1f4fa8]"}`}
+          >
+            <span className="text-[clamp(0.55rem,1.4vw,0.75rem)] opacity-75">Group {i + 1}</span>
+            {i === 2 ? (
+              <>
+                <span className="font-display text-2xl font-bold text-[#f7cd6a]">?</span>
+                <span className="hub-imp-reveal absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#b3123a] px-1">
+                  <span className="text-[clamp(0.55rem,1.4vw,0.75rem)] opacity-80">Group 3</span>
+                  <span className="font-display text-[clamp(0.7rem,1.8vw,0.95rem)] leading-tight font-bold">Imposter</span>
+                  <span className="text-[clamp(0.55rem,1.4vw,0.75rem)] text-[#ffe08a]">hint: Staff</span>
+                </span>
+              </>
+            ) : (
+              <span className="font-display text-[clamp(0.7rem,1.8vw,0.95rem)] font-bold">Moses</span>
+            )}
+          </div>
+        ))}
+      </div>
+      <p className="text-center text-[clamp(0.7rem,1.8vw,0.9rem)] font-semibold text-[#e6c3d0]">Bible edition · 3 rounds</p>
     </div>
   );
 }

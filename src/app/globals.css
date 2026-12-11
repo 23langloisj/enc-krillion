@@ -373,6 +373,25 @@ body {
     filter 0.4s 1.2s;
 }
 
+/* Imposter: the hidden card flips over to reveal the imposter and their hint */
+.hub-imp {
+  background: radial-gradient(circle at 50% 40%, #5a1530, #2b0c1b 75%);
+}
+.hub-imp-reveal {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.hub-card:is(:hover, :focus-visible) .hub-imp-reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.4s,
+    transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hub-card,
   .hub-card *,

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imposter · ENC</title>
+<meta name="claude:search" content="A Bible-themed imposter party game for a group. Everyone gets the same secret word from the Bible, such as a person, place or story, except one imposter who must bluff through rounds of one-word clues, said out loud, before the group votes. One player from each group joins, the imposter gets a hint word, and a game runs over several rounds. Play by passing one phone around or on everyone's own phone with a shared game code. Styled like a glowing stained-glass rose window. Also known as a social deduction or hidden-role word game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b0c1b;--deep:#1b0710;--ink:#fff6ee;--muted:#e6c3d0;--card:#fffdfb;--cink:#2b0c1b;--cmuted:#7a5363;--gold:#f0b93a;--gold2:#f7cd6a;--cobalt:#1f4fa8;--ruby:#b3123a;--line:#e9d6dd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0;font-weight:700}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:10px 20px;font-weight:800}
+.go{background:var(--gold);color:var(--cink)}
+.go:hover{background:var(--gold2)}
+.ghost{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--line)}
+.ghost:hover{background:#f6ebef}
+.big{width:100%;font-size:18px;min-height:54px}
+.link{background:none;padding:6px 4px;min-height:44px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 20px;text-align:center;background:radial-gradient(circle at 50% 42%,#5a1530,var(--bg) 70%)}
+.hero svg{width:min(78%,380px);height:auto;overflow:visible}
+.hero h1{font-size:clamp(36px,5vw,52px)}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:17px}
+main{padding:28px clamp(16px,4vw,40px) 40px;display:flex;flex-direction:column;gap:16px;width:100%;max-width:640px;margin:0 auto}
+@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hero{position:sticky;top:0;height:100vh}main{justify-content:center;min-height:100vh}}
+@media(max-width:899px){.hero{flex-direction:row;justify-content:flex-start;text-align:left;padding:16px}.hero svg{width:110px;flex:none}.hero h1{font-size:32px}.hero p{font-size:15px}}
+.card{background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(18px,4vw,26px);display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 0 var(--deep)}
+.card h2{font-size:clamp(26px,3.4vw,34px)}
+.card p{margin:0}
+.center{text-align:center;align-items:stretch}
+.lbl{font-weight:800;color:var(--cmuted);font-size:14px}
+.help{color:var(--cmuted)}
+label,legend{font-weight:800}
+textarea,input,select{background:#fff;color:var(--cink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:150px}
+input#code{font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+select{min-height:48px}
+fieldset{border:0;margin:0;padding:0}
+legend{margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:#f6ebef;border-radius:999px;padding:5px}
+.seg button{flex:1 1 auto;background:transparent;color:var(--cink)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;min-height:44px;font-weight:700}
+.chip:has(input:checked){box-shadow:inset 0 0 0 2px var(--bg);background:#f6ebef}
+.chip input,.check input{width:20px;height:20px;accent-color:var(--bg);margin:0;flex:none}
+.chip small{color:var(--cmuted)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row .seg{flex:0 1 200px}
+.note{color:var(--cmuted);font-size:14px;margin-top:-8px!important}
+.err{color:var(--ruby);font-weight:800}
+.err:empty{display:none}
+.role{border-radius:18px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:8px;text-align:center}
+.role.sheep{background:var(--cobalt)}
+.role.wolf{background:var(--ruby)}
+.role .lbl{color:#ffffffc8}
+.word{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:2px 0 6px!important;overflow-wrap:anywhere}
+.tag{align-self:center;background:#ffffff26;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px}
+.code{font-family:Cinzel,Georgia,serif;font-size:clamp(36px,7vw,54px);font-weight:700;letter-spacing:.06em;text-align:center}
+.nums{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.nums li{background:#f6ebef;border-radius:99px;padding:5px 14px;font-weight:700}
+.nums b{color:var(--ruby);margin-right:6px}
+.rules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.answer{background:var(--deep);color:var(--ink);border-radius:18px;padding:20px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.answer .lbl{color:var(--muted)}
+.answer .word{color:var(--gold2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{flex:1 1 180px}
+.hint{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 4px!important;color:#ffe08a;overflow-wrap:anywhere}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;padding:0;font-size:22px}
+.step output{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:28px;min-width:1.6em;text-align:center}
+.row .help{font-size:14px;margin:0}
+.back{position:fixed;top:12px;left:14px;z-index:5;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none;padding:10px 6px}
+.back:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:899px){.back{position:static;display:block;padding:10px 16px 0}}
+.foot{text-align:center;color:var(--muted);margin:0}
+.pane{animation:glint 5s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.72}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="/">All ENC.ICE games</a>
+<header class="hero">
+  <svg id="rose" viewBox="-120 -120 240 240" aria-hidden="true"></svg>
+  <div>
+    <h1>Imposter</h1>
+    <p>Bible edition · one of you is a wolf in sheep's clothing</p>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Secret word | hint the imposter sees. Order matters: game codes index into these lists.
+const RAW={
+  People:"Noah|Rainbow,Moses|Staff,Abraham|Stars,David|King,Goliath|Giant,Samson|Hair,Esther|Queen,Ruth|Loyalty,Jonah|Storm,Daniel|Prayer,Elijah|Chariot,Solomon|Wisdom,Joseph|Brothers,Mary|Angel,Peter|Fisherman,Paul|Letters,Zacchaeus|Tree,Adam|Garden,Eve|Fruit,John the Baptist|River",
+  Places:"Garden of Eden|Tree,Bethlehem|Star,Jerusalem|Temple,Nazareth|Carpenter,Egypt|Pharaoh,Red Sea|Crossing,Mount Sinai|Tablets,Jericho|Walls,Babylon|Exile,Sea of Galilee|Boat,Jordan River|Baptism,Tower of Babel|Languages,Promised Land|Milk and honey,Nineveh|City",
+  Objects:"Noah's ark|Animals,Ten Commandments|Rules,Burning bush|Fire,Slingshot|Stone,Manna|Bread,Coat of many colors|Gift,Golden calf|Idol,Harp|Music,Shepherd's staff|Sheep,Loaves and fishes|Basket,Frankincense|Wise men,Oil lamp|Light,Ark of the Covenant|Gold,Fishing net|Catch,Trumpet|Sound,Crown|Royalty",
+  Stories:"The Flood|Rain,Parting of the Red Sea|Escape,David and Goliath|Battle,Jonah and the big fish|Swallowed,Daniel in the lions' den|Night,Walls of Jericho|March,Feeding of the 5000|Crowd,Walking on water|Waves,The Good Samaritan|Neighbor,The Prodigal Son|Return,Wedding at Cana|Wine,The Last Supper|Table,Creation|Seven days,Samson and Delilah|Betrayal,The Nativity|Manger",
+  Animals:"Lion|Roar,Lamb|Wool,Dove|Olive branch,Serpent|Garden,Donkey|Ride,Camel|Desert,Big fish|Ocean,Raven|Black,Locust|Plague,Frog|Pond,Ox|Plow,Eagle|Wings,Goat|Horns,Bear|Forest"
+};
+const DECK=Object.fromEntries(Object.entries(RAW).map(([c,s])=>[c,s.split(',').map(p=>p.split('|'))]));
+const CATS=Object.keys(DECK);
+const KEY='bible-imposter-v3';
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+let cfg=null;
+try{cfg=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+cfg={groups:5,rounds:3,mask:31,imp:1,mode:'remote',...(cfg||{})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+const used=new Set();
+let S={screen:'setup'};
+
+// Rose window
+{
+  const PAL=['#2457c5','#c2183f','#0f8a6a','#f0b93a','#6b3fb5','#4fa3e0'];
+  const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;
+  const sector=(r1,r2,a1,a2)=>`M${pt(r1,a1)}L${pt(r2,a1)}A${r2} ${r2} 0 0 1 ${pt(r2,a2)}L${pt(r1,a2)}A${r1} ${r1} 0 0 0 ${pt(r1,a1)}Z`;
+  let panes='';
+  [[24,52,8,0],[52,80,16,.5],[80,104,24,0]].forEach(([r1,r2,k,off],ri)=>{
+    for(let i=0;i<k;i++){
+      const a1=(i+off)/k*2*Math.PI-Math.PI/2,a2=(i+1+off)/k*2*Math.PI-Math.PI/2;
+      panes+=`<path class="pane" d="${sector(r1,r2,a1,a2)}" fill="${PAL[(i+ri*2)%6]}" style="animation-delay:-${(Math.random()*5).toFixed(1)}s"/>`;
+    }
+  });
+  let roundels='';
+  for(let i=0;i<8;i++){const a=i/8*2*Math.PI-Math.PI/2+Math.PI/8;roundels+=`<circle cx="${(66*Math.cos(a)).toFixed(1)}" cy="${(66*Math.sin(a)).toFixed(1)}" r="7" fill="#fff6ee"/>`}
+  $('#rose').innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#f7cd6a" stop-opacity=".45"/><stop offset="1" stop-color="#f7cd6a" stop-opacity="0"/></radialGradient></defs>
+  <circle r="120" fill="url(#halo)"/>
+  <g stroke="#1b0710" stroke-width="2.6" stroke-linejoin="round">${panes}${roundels}<circle r="24" fill="#f0b93a"/></g>
+  <circle r="108" fill="none" stroke="#6a2b42" stroke-width="9"/><circle r="108" fill="none" stroke="#1b0710" stroke-width="2"/>
+  <text y="11" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="32" fill="#2b0c1b">?</text>`;
+}
+
+// Deterministic dealing: one code gives every phone the same game, every round
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(g,round){
+  const pool=CATS.filter((c,i)=>g.mask&(1<<i)).flatMap(c=>DECK[c].map(([w,h])=>({cat:c,word:w,hint:h})));
+  const order=shuffle([...pool.keys()],rng(g.seed*7919+13));
+  const pickd=pool[order[round%pool.length]];
+  const idx=shuffle([...Array(g.n).keys()],rng(g.seed*104729+round*7919+1));
+  const imps=idx.slice(0,g.imp).sort((a,b)=>a-b),rest=idx.slice(g.imp);
+  return{...pickd,imps,starter:rest[Math.floor(rng(g.seed+round*31+5)()*rest.length)]};
+}
+function encode(g){
+  let v=g.seed+(g.n-3)*2**19+(g.imp-1)*2**24+g.mask*2**25+(g.rounds-1)*2**30,s='',sum=0;
+  for(let i=0;i<7;i++){const d=v%32;s=AL[d]+s;sum+=d;v=Math.floor(v/32)}
+  s+=AL[sum%32];
+  return s.slice(0,4)+'-'+s.slice(4);
+}
+function decode(str){
+  const s=String(str).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(s.length!==8)return null;
+  const ds=[...s].map(c=>AL.indexOf(c));
+  if(ds.some(d=>d<0)||ds.slice(0,7).reduce((a,b)=>a+b,0)%32!==ds[7])return null;
+  let v=0;for(let i=0;i<7;i++)v=v*32+ds[i];
+  const seed=v%2**19;v=Math.floor(v/2**19);
+  const n=v%32+3;v=Math.floor(v/32);
+  const imp=v%2+1;v=Math.floor(v/2);
+  const mask=v%32;v=Math.floor(v/32);
+  const rounds=v%4+1;
+  if(!mask||imp>=n)return null;
+  return{seed,n,imp,mask,rounds};
+}
+function freshGame(){
+  const base={n:cfg.groups,imp:cfg.imp,mask:cfg.mask,rounds:cfg.rounds};
+  let g,words,t=0;
+  do{g={...base,seed:Math.floor(Math.random()*2**19)};words=Array.from({length:g.rounds},(_,r)=>deal(g,r).word)}
+  while(words.some(w=>used.has(w))&&++t<60);
+  words.forEach(w=>used.add(w));
+  return g;
+}
+
+const grp=i=>`Group ${i+1}`;
+const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function roleCard(d,i){
+  if(d.imps.includes(i))return `<div class="role wolf"><p class="lbl">You are</p><p class="word">The imposter</p>
+    <p class="lbl">Your hint</p><p class="hint">${esc(d.hint)}</p><span class="tag">${esc(d.cat)}</span>
+    <p>Everyone else knows the secret word. Use your hint to say something that sounds right, and work out the word as you listen.</p></div>`;
+  return `<div class="role sheep"><span class="tag">${esc(d.cat)}</span><p class="lbl">The secret word is</p><p class="word">${esc(d.word)}</p>
+    <p>When it's your turn, say one word out loud that proves you know it, without giving it away to the imposter.</p></div>`;
+}
+const MODEHELP={remote:"You show a game code on the main screen. The player from each group opens this page on their phone, types the code and picks their group number. The same code works for every round.",
+  pass:"The players sit together and hand one phone along. Each one peeks at their role, hides it, and passes it on."};
+const seg=(a,vals,cur,lab)=>`<div class="seg" role="group" aria-label="${lab}">${vals.map(v=>`<button data-a="${a}" data-v="${v}" aria-pressed="${v===cur}">${v}</button>`).join('')}</div>`;
+
+function vSetup(){
+  return `<section class="card">
+    <h2>Set up the game</h2>
+    <div class="seg" role="group" aria-label="How are you playing?">
+      <button data-a="mode" data-v="remote" aria-pressed="${cfg.mode==='remote'}">Players use their own phones</button>
+      <button data-a="mode" data-v="pass" aria-pressed="${cfg.mode==='pass'}">Pass one phone</button>
+    </div>
+    <p class="help">${MODEHELP[cfg.mode]}</p>
+    <div class="row"><div><b>Groups</b><p class="help">One player from each group joins.</p></div>
+      <div class="step"><button class="ghost" data-a="groups" data-v="-1" aria-label="Fewer groups">−</button><output>${cfg.groups}</output><button class="ghost" data-a="groups" data-v="1" aria-label="More groups">+</button></div></div>
+    <div class="row"><b>Rounds</b>${seg('rounds',[1,2,3,4],cfg.rounds,'Number of rounds')}</div>
+    <div class="row"><b>Imposters</b>${seg('imp',[1,2],cfg.imp,'Number of imposters')}</div>
+    <fieldset><legend>Word decks</legend><div class="chips">${CATS.map((c,i)=>`<label class="chip"><input type="checkbox" value="${i}"${cfg.mask&(1<<i)?' checked':''}>${c} <small>${DECK[c].length}</small></label>`).join('')}</div></fieldset>
+    <p class="err" id="err"></p>
+    <button class="go big" data-a="start">Start the game</button>
+  </section>
+  <p class="foot">Playing for your group? <button class="link" data-a="tojoin">Enter a code</button></p>`;
+}
+function vPass(){
+  const {i,shown,g,r}=S,d=deal(g,r),n=g.n;
+  return `<section class="card center">
+    <p class="lbl">Round ${r+1} of ${g.rounds} · ${grp(i)} of ${n}</p>
+    ${shown?`${roleCard(d,i)}<button class="go big" data-a="hide">${i<n-1?`Hide it, pass to ${grp(i+1)}`:'Hide it. Everyone has seen theirs'}</button>`
+      :`<h2>Pass to ${grp(i)}'s player</h2><p class="help">Only they should look at the screen.</p><button class="go big" data-a="show">Show my role</button>`}
+  </section>
+  <p class="foot"><button class="link" data-a="setup">Back to setup</button></p>`;
+}
+function vTable(host){
+  const {g,r,armed,revealed}=S,d=deal(g,r),last=r>=g.rounds-1;
+  return `${host?`<section class="card">
+    <p class="lbl">Game code</p>
+    <p class="code">${encode(g)}</p>
+    <p class="help">Player from each group: open this page on your phone, tap <b>Enter a code</b>, type this code and pick your group number. Keep the same code all game.</p>
+    <ul class="nums">${Array.from({length:g.n},(_,i)=>`<li>${grp(i)}</li>`).join('')}</ul>
+  </section>`:''}
+  <section class="card">
+    <p class="lbl">Round ${r+1} of ${g.rounds}</p>
+    <h2>${grp(d.starter)} starts</h2>
+    <ol class="rules">
+      <li>Starting with ${grp(d.starter)} and going in order, each player says <b>one word out loud</b> linked to the secret word.</li>
+      <li>Go around twice. The imposter only has a hint, so listen closely.</li>
+      <li>Talk it over, then everyone votes on who the imposter is.</li>
+      <li>A caught imposter gets one guess at the word to steal the round.</li>
+    </ol>
+    ${revealed?`<div class="answer"><p class="lbl">The imposter${g.imp>1?'s were':' was'}</p><p class="word">${list(d.imps.map(grp))}</p>
+      <p class="lbl">The word was</p><p class="word">${esc(d.word)}</p><p class="lbl">Their hint was “${esc(d.hint)}”</p></div>
+      ${last?`<p class="lbl" style="text-align:center">That was the last round.</p><div class="btns"><button class="go" data-a="newgame">New game</button><button class="ghost" data-a="setup">Change setup</button></div>`
+        :`<button class="go big" data-a="next">Start round ${r+2}</button>${host?'<p class="help" style="text-align:center">Players: tap <b>Next round</b> on your phone.</p>':''}`}`
+     :`<button class="go big" data-a="reveal">${armed?'Sure? Tap again to reveal':'Reveal the imposter'}</button>`}
+  </section>
+  ${revealed?'':'<p class="foot"><button class="link" data-a="setup">Change setup</button></p>'}`;
+}
+function numOpts(ok){return ok?Array.from({length:ok.n},(_,i)=>`<option value="${i+1}"${i+1===S.num?' selected':''}>${grp(i)}</option>`).join(''):'<option>Enter the code first</option>'}
+function vJoin(){
+  const {code='',g,r=0,shown,hidden}=S,ok=decode(code);
+  if(shown){
+    const d=deal(g,r),last=r>=g.rounds-1;
+    return `<section class="card center">
+      <p class="lbl">Round ${r+1} of ${g.rounds} · you're ${grp(S.num-1)} · ${grp(d.starter)} starts</p>
+      ${hidden?'<p class="help">Role hidden. Tap below to peek again.</p>':roleCard(d,S.num-1)}
+      <button class="ghost" data-a="peek">${hidden?'Show my role':'Hide my role'}</button>
+      ${last?'<p class="help">That was the last round. Thanks for playing!</p>':`<button class="go big" data-a="pnext">Next round</button><p class="help">Tap this when the host starts round ${r+2}.</p>`}
+    </section>
+    <p class="foot">${r>0?'<button class="link" data-a="pback">Back a round</button> · ':''}<button class="link" data-a="rejoin">Different code</button></p>`;
+  }
+  return `<section class="card">
+    <h2>Join the game</h2>
+    <label for="code">Game code</label>
+    <input id="code" value="${esc(code)}" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+    <label for="num">Your group</label>
+    <select id="num"${ok?'':' disabled'}>${numOpts(ok)}</select>
+    <p class="err" id="jerr"></p>
+    <button class="go big" data-a="join">Show my role</button>
+  </section>
+  <p class="foot"><button class="link" data-a="setup">Host a game instead</button></p>`;
+}
+function render(){
+  $('#app').innerHTML=S.screen==='setup'?vSetup():S.screen==='pass'?vPass():S.screen==='table'?vTable(false):S.screen==='host'?vTable(true):vJoin();
+  const c=$('#code');
+  if(c){
+    c.addEventListener('input',()=>{
+      S.code=c.value;const ok=decode(c.value),sel=$('#num');
+      sel.disabled=!ok;sel.innerHTML=numOpts(ok);
+      $('#jerr').textContent=!ok&&c.value.replace(/[^A-Za-z0-9]/g,'').length>=8?"That code doesn't look right. Check it with the host.":'';
+    });
+    $('#num').addEventListener('change',e=>{S.num=+e.target.value});
+  }
+  document.querySelectorAll('.chips input').forEach(i=>i.addEventListener('change',()=>{cfg.mask^=1<<+i.value;save()}));
+}
+function go(s){S=s;render();scrollTo(0,0);document.activeElement?.blur?.()}
+function roundStart(g,r){go(cfg.mode==='pass'?{screen:'pass',g,r,i:0,shown:false}:{screen:'host',g,r})}
+
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  if(a==='mode'){cfg.mode=v;save();render()}
+  else if(a==='groups'){cfg.groups=Math.max(3,Math.min(20,cfg.groups+ +v));save();render()}
+  else if(a==='rounds'||a==='imp'){cfg[a]=+v;save();render()}
+  else if(a==='start'||a==='newgame'){
+    const err=$('#err');
+    if(a==='start'){
+      if(!cfg.mask)return err.textContent='Pick at least one word deck.';
+      if(cfg.imp===2&&cfg.groups<6)return err.textContent='Two imposters needs at least 6 groups.';
+    }
+    roundStart(freshGame(),0);
+  }
+  else if(a==='show'){S.shown=true;render()}
+  else if(a==='hide'){if(S.i<S.g.n-1)go({...S,i:S.i+1,shown:false});else go({screen:'table',g:S.g,r:S.r})}
+  else if(a==='reveal'){if(S.armed){S.revealed=true;render()}else{S.armed=true;render();setTimeout(()=>{if(S.armed&&!S.revealed){S.armed=false;render()}},4000)}}
+  else if(a==='next')roundStart(S.g,S.r+1);
+  else if(a==='setup'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);go({screen:'setup'})}
+  else if(a==='tojoin'||a==='rejoin')go({screen:'join',num:S.num||1,code:a==='rejoin'?S.code:''});
+  else if(a==='join'){
+    const g=decode(S.code||'');
+    if(!g){$('#jerr').textContent=S.code?"That code doesn't look right. Check it with the host.":'Type the code from the host first.';return}
+    S.num=+$('#num').value||1;
+    go({...S,g,r:0,shown:true,hidden:false});
+  }
+  else if(a==='peek'){S.hidden=!S.hidden;render()}
+  else if(a==='pnext')go({...S,r:S.r+1,hidden:false});
+  else if(a==='pback')go({...S,r:S.r-1,hidden:false});
+});
+
+if(location.hash==='#join')S={screen:'join',num:1};
+render();
+}
+</script>
+</body>
+</html>

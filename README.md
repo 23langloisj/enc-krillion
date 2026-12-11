@@ -18,6 +18,16 @@ point per correct guess (no speed bonus), one question per fact by default (the 
 story time after each reveal. The host remote (`/who/host/CODE`) lists every fact so you can
 skip any before or during the game. Uses the same `HOST_PASSWORD` and Redis.
 
+Also on the site: **Imposter** (`/imposter`), a Bible-themed hidden-role word game. Count people
+off into groups and one player from each group plays. Everyone gets the same secret word except
+the imposter, who gets a hint word and the category. Players say one word out loud in turn, then
+vote. The host screen shows a game code and each player enters it on their phone with their group
+number. One code covers every round (3 by default), so nobody re-enters it. It needs no server or
+Redis: the code itself decides the word, the hint and the imposter for every round, so every phone
+works it out on its own. It is one self-contained page, `public/imposter.html`, served at
+`/imposter` by a rewrite in `next.config.ts`. Words and hints live in that file's `RAW` table,
+and editing the table changes which word a code gives, so don't edit it mid-game.
+
 ## Scoring
 
 | Tier | Points |
